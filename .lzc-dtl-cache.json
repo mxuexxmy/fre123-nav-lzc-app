@@ -1,0 +1,60 @@
+{
+  "name": "Fre123 Nav",
+  "package": "xyz.mxue.fre123nav",
+  "description": "自定义导航网站，简洁优雅，你值得拥有",
+  "homepage": "https://github.com/fre123-com/fre123-nav",
+  "author": "fre123-com",
+  "app_features": [],
+  "subdomain": "fre123nav",
+  "version": "0.0.1",
+  "iconPath": "icon.png",
+  "composePath": "docker-compose.yaml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "fre123-nav-web_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "fre123-nav-admin_3001_80": {
+      "use": true,
+      "type": "http",
+      "path": "/admin",
+      "targetPath": "/"
+    },
+    "fre123-nav-api_8765_8765": {
+      "use": false
+    },
+    "fre123-mongo_27077_27017": {
+      "use": false
+    }
+  },
+  "image_fre123dev_fre123-nav-web_v0.1.0": {
+    "originalImage": "fre123dev/fre123-nav-web:v0.1.0",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/fre123dev/fre123-nav-web:5867a7286af422b3",
+    "timestamp": "2025-02-22T11:25:38.334Z"
+  },
+  "image_fre123dev_fre123-nav-admin_v0.1.0": {
+    "originalImage": "fre123dev/fre123-nav-admin:v0.1.0",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/fre123dev/fre123-nav-admin:cb9778c4fb930f90",
+    "timestamp": "2025-02-22T11:26:08.168Z"
+  },
+  "image_fre123dev_fre123-nav-api_v0.1.0": {
+    "originalImage": "fre123dev/fre123-nav-api:v0.1.0",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/fre123dev/fre123-nav-api:3c22783c3281d6ba",
+    "timestamp": "2025-02-22T11:27:39.446Z"
+  },
+  "image_mongo_3.6": {
+    "originalImage": "mongo:3.6",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mongo:19c11a8f1064fd2b",
+    "timestamp": "2025-02-22T11:28:21.748Z"
+  },
+  "fre123-mongo_volume_/data/db_action": "emptyDir",
+  "fre123-mongo_volume_/data/db_location": "app_data"
+}

@@ -1,0 +1,46 @@
+lzc-sdk-version: "0.1"
+name: Fre123 Nav
+package: xyz.mxue.fre123nav
+version: 0.0.3
+description: 自定义导航网站，简洁优雅，你值得拥有
+homepage: https://github.com/fre123-com/fre123-nav
+author: fre123-com
+application:
+  subdomain: fre123nav
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://fre123-nav-web.xyz.mxue.fre123nav.lzcapp:3000/
+    - /admin=http://fre123-nav-admin.xyz.mxue.fre123nav.lzcapp:80/
+services:
+  fre123-nav-web:
+    image: registry.lazycat.cloud/mxuexxmy/fre123dev/fre123-nav-web:5867a7286af422b3
+    environment:
+      - NUXT_BACKEND_API=http://fre123-nav-api.xyz.mxue.fre123nav.lzcapp:8765/
+      - B_API=http://fre123-nav-api.xyz.mxue.fre123nav.lzcapp:8765/
+    depends_on:
+      - fre123-nav-api
+  fre123-nav-admin:
+    image: registry.lazycat.cloud/mxuexxmy/fre123dev/fre123-nav-admin:cb9778c4fb930f90
+    environment:
+      - B_API=http://fre123-nav-api.xyz.mxue.fre123nav.lzcapp:8765/
+    depends_on:
+      - fre123-nav-api  
+  fre123-nav-api:
+    image: registry.lazycat.cloud/mxuexxmy/fre123dev/fre123-nav-api:3c22783c3281d6ba
+    environment:
+      - USERNAME=admin
+      - PASSWORD=12345678
+      - MONGODB_URI=mongodb://root:12345678@fre123-mongo:27017/admin
+    depends_on:
+      - fre123-mongo
+  fre123-mongo:
+    image: registry.lazycat.cloud/mxuexxmy/library/mongo:19c11a8f1064fd2b
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=12345678
+    binds:
+      - /lzcapp/var/db:/data/db
